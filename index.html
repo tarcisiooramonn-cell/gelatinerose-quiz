@@ -219,7 +219,7 @@ function choose(i, k, el) {
   track("QuizStep", { step: i + 1 }); /* sans la réponse : aucune donnée de santé ne part vers les plateformes publicitaires */
   setTimeout(() => {
     if (i + 1 < QUESTIONS.length) return showQuestion(i + 1);
-    state.done = true; persist(); track("QuizDone"); showOffer(false);
+    state.done = true; persist(); track("QuizDone"); showVideo(); /* direto para a apresentação, sem tela sim/não */
   }, 420);
 }
 
