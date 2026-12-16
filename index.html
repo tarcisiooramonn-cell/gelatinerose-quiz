@@ -11,7 +11,22 @@
 <link rel="preload" href="fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jakarta-700.woff2" as="font" type="font/woff2" crossorigin>
 
-<!-- Pas de pixel sur cette page : le quiz ne transmet rien aux plateformes publicitaires. La présentation (avec le pixel Meta) est sur https://gelatinerose-vsl.vercel.app/ -->
+<!-- Meta Pixel : PageView + étapes du quiz (numéro d'étape seulement, jamais les réponses). La présentation est sur https://gelatinerose-vsl.vercel.app/ -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1082823524772850');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1082823524772850&ev=PageView&noscript=1"
+/></noscript>
 
 <style>
 @font-face{font-family:"Fraunces";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/fraunces-600.woff2) format("woff2")}
@@ -169,7 +184,7 @@ const BACK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
 let state = { step: 0, answers: [], done: false };
 try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.done) state = s; } catch (e) {}
 const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
-const track = () => {}; /* aucun pixel sur le quiz */
+const track = (name, params) => { try { fbq('trackCustom', name, params || {}); } catch (e) {} }; /* étape seulement, jamais la réponse */
 
 function paint(html, cls, dir) {
   stage.innerHTML = `<section class="view ${cls || ""} ${dir === "back" ? "back" : ""}">${html}</section>`;
