@@ -11,27 +11,7 @@
 <link rel="preload" href="fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jakarta-700.woff2" as="font" type="font/woff2" crossorigin>
 
-<!-- ============ PIXEL META / UTMIFY : coller ici quand ils seront définis ============ -->
-<!-- Les événements du quiz (QuizStep, QuizDone, QuizHesitate, ViewContent, QuizDecline) partent sans les réponses, seuls dès que fbq existe. -->
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-/* pas d'événements automatiques : seuls ceux écrits dans cette page partent (aucun InitiateCheckout ici) */
-fbq('set', 'autoConfig', false, '1082823524772850');
-fbq('init', '1082823524772850');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1082823524772850&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
+<!-- Pas de pixel sur cette page : le quiz ne transmet rien aux plateformes publicitaires. La présentation (avec le pixel Meta) est sur https://gelatinerose-vsl.vercel.app/ -->
 
 <style>
 @font-face{font-family:"Fraunces";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/fraunces-600.woff2) format("woff2")}
@@ -146,15 +126,7 @@ footer{margin-top:28px;font-size:12px;line-height:1.5;color:var(--muted);text-al
 @media (min-width:560px){.shell{padding-top:44px}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
-<!-- VTurb : chargement rapide du player -->
-<script>!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);</script>
-<link rel="preload" href="https://scripts.converteai.net/20a070d6-dd0d-4397-aab3-ecc0fb3a86c2/ab-test/6aa496f9b774ef077af8cb5c/player.js" as="script">
-<link rel="preload" href="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/smartplayer.js" as="script">
-<link rel="dns-prefetch" href="https://cdn.converteai.net">
-<link rel="dns-prefetch" href="https://scripts.converteai.net">
-<link rel="dns-prefetch" href="https://images.converteai.net">
-<link rel="dns-prefetch" href="https://m3u8.vturb.net">
-<link rel="dns-prefetch" href="https://license.vturb.com">
+<link rel="preconnect" href="https://gelatinerose-vsl.vercel.app">
 </head>
 <body>
 <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -184,8 +156,8 @@ const QUESTIONS = [
     o: ["Une routine simple, sans me priver", "Mieux tenir entre les repas", "Des recettes rapides à préparer", "Un suivi doux, à mon rythme"] }
 ];
 
-/* ============ VIDÉO VTURB : coller l'embed entre les deux backticks ============ */
-const VSL_EMBED = `<vturb-smartplayer id="ab-6aa496f9b774ef077af8cb5c" style="display: block; margin: 0 auto; width: 100%; "></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/20a070d6-dd0d-4397-aab3-ecc0fb3a86c2/ab-test/6aa496f9b774ef077af8cb5c/player.js", s.async=!0,document.head.appendChild(s); <\/script>`;
+/* ============ PRÉSENTATION : page séparée, avec le pixel Meta ============ */
+const VSL_URL = "https://gelatinerose-vsl.vercel.app/";
 
 /* ============ LOGIQUE ============ */
 const $ = s => document.querySelector(s);
@@ -197,7 +169,7 @@ const BACK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
 let state = { step: 0, answers: [], done: false };
 try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.done) state = s; } catch (e) {}
 const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
-const track = (name, data) => { try { if (window.fbq) fbq(name === "ViewContent" ? "track" : "trackCustom", name, data || {}); } catch (e) {} };
+const track = () => {}; /* aucun pixel sur le quiz */
 
 function paint(html, cls, dir) {
   stage.innerHTML = `<section class="view ${cls || ""} ${dir === "back" ? "back" : ""}">${html}</section>`;
@@ -274,17 +246,9 @@ function showLastCall() {
   $("#no").addEventListener("click", showThanks);
 }
 
+/* envoie vers la page de la présentation en gardant les paramètres de la publicité (utm, fbclid), jamais les réponses */
 function showVideo() {
-  bars(-1); track("ViewContent", { content_name: "VSL Gélatine Rose" });
-  paint(`
-    <h1>Voici la présentation.</h1>
-    <p class="lede">Installez-vous et montez le son.</p>
-    <div class="vsl" id="vsl"></div>`);
-  const slot = $("#vsl");
-  if (!VSL_EMBED.trim()) { slot.innerHTML = '<div class="wait">La vidéo sera disponible ici très bientôt.</div>'; return; }
-  /* insère l'embed et relance ses scripts (innerHTML seul ne les exécute pas) */
-  slot.innerHTML = VSL_EMBED;
-  slot.querySelectorAll("script").forEach(old => { const s = document.createElement("script"); [...old.attributes].forEach(a => s.setAttribute(a.name, a.value)); s.text = old.text; old.replaceWith(s); });
+  location.href = VSL_URL + location.search;
 }
 
 function showThanks() {
