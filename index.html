@@ -1,283 +1,32 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
+<html lang="fr"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#F3FAF7">
-<title>Gélatine Rose · Trois questions pour vous</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#fff5f7">
+<title>Gélatine Rose · Avant la vidéo</title>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/jakarta-700.woff2" as="font" type="font/woff2" crossorigin>
-
-<!-- Meta Pixel : PageView + étapes du quiz (numéro d'étape seulement, jamais les réponses). La présentation est sur https://gelatinerose-vsl.vercel.app/ -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1082823524772850');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1082823524772850&ev=PageView&noscript=1"
-/></noscript>
-
 <style>
-@font-face{font-family:"Fraunces";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/fraunces-600.woff2) format("woff2")}
-@font-face{font-family:"Fraunces";font-weight:600;font-style:italic;font-display:swap;src:url(fonts/fraunces-600i.woff2) format("woff2")}
-@font-face{font-family:"Jakarta";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/jakarta-500.woff2) format("woff2")}
-@font-face{font-family:"Jakarta";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/jakarta-700.woff2) format("woff2")}
-@font-face{font-family:"Jakarta";font-weight:800;font-style:normal;font-display:swap;src:url(fonts/jakarta-800.woff2) format("woff2")}
-
-:root{
-  --gren:#F0264F; --gren-d:#B3103A; --gren-pale:#FFE8ED;
-  --menthe:#0FB283; --menthe-d:#08805E; --menthe-pale:#DFF7EE;
-  --ink:#16121F; --ink-2:#4A4458; --muted:#6B6578; --line:#DDE9E4;
-  --bg:#F3FAF7; --surface:#FFFFFF;
-  --jelly:linear-gradient(160deg,#FF7A93 0%,#F0264F 42%,#B3103A 100%);
-  --sh-1:0 1px 2px rgba(22,18,31,.04),0 8px 24px rgba(22,18,31,.06);
-  --sh-gren:0 12px 28px rgba(240,38,79,.34);
-  --serif:"Fraunces",Georgia,serif; --sans:"Jakarta","Segoe UI",system-ui,sans-serif;
-  --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.34,1.56,.64,1);
-}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{accent-color:var(--gren);-webkit-text-size-adjust:100%}
-body{font-family:var(--sans);font-weight:500;font-size:16px;line-height:1.55;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;min-height:100dvh;overflow-x:hidden}
-::selection{background:#FFD0DA;color:var(--ink)}
-button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
-:focus-visible{outline:3px solid #1EA4E9;outline-offset:3px}
-h1{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
-p{text-wrap:pretty}
-
-/* halos de gelée, comme dans l'app */
-.blobs{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.blobs i{position:absolute;border-radius:50%;filter:blur(56px);opacity:.5;animation:float 16s ease-in-out infinite alternate}
-.blobs i:nth-child(1){width:300px;height:300px;background:#FF8BA2;left:-110px;top:-90px}
-.blobs i:nth-child(2){width:280px;height:280px;background:#7BE6C3;right:-100px;top:60px;animation-delay:-5s}
-.blobs i:nth-child(3){width:220px;height:220px;background:#9ED9FB;left:20%;bottom:-120px;opacity:.32;animation-delay:-9s}
-@keyframes float{from{transform:translate(0,0) scale(1)}to{transform:translate(16px,22px) scale(1.07)}}
-
-.shell{position:relative;z-index:1;max-width:468px;min-height:100dvh;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 22px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
-
-/* marque */
-.brand{display:flex;align-items:center;gap:11px}
-.brand img{width:42px;height:42px;border-radius:13px;box-shadow:0 6px 16px rgba(240,38,79,.28),0 0 0 2px #fff;transform-origin:50% 92%}
-.brand b{font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:.005em}
-.brand img.wob{animation:wobble .9s var(--ease)}
-@keyframes wobble{0%,100%{transform:scale(1)}18%{transform:scale(1.12,.88)}38%{transform:scale(.92,1.09) rotate(-2.5deg)}58%{transform:scale(1.05,.96) rotate(2deg)}78%{transform:scale(.98,1.02)}}
-
-/* progression */
-.prog{display:flex;align-items:center;gap:12px;margin-top:22px;transition:opacity .3s}
-.prog[hidden]{display:none}
-.bars{display:flex;gap:6px;flex:1}
-.bars i{flex:1;height:5px;border-radius:5px;background:#D5E4DE;overflow:hidden;position:relative}
-.bars i:after{content:"";position:absolute;inset:0;border-radius:5px;background:var(--jelly);transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease)}
-.bars i.on:after{transform:scaleX(1)}
-.count{font-size:13px;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
-
-/* vues */
-main{flex:1;display:flex;flex-direction:column;padding-top:30px}
-.view{display:flex;flex-direction:column;flex:1;animation:in .5s var(--ease) both}
-.view.back{animation-name:inBack}
-@keyframes in{from{opacity:0;transform:translateX(22px)}}
-@keyframes inBack{from{opacity:0;transform:translateX(-22px)}}
-.view h1{font-size:clamp(28px,7.6vw,34px);outline:none}
-.lede{color:var(--ink-2);margin-top:12px;font-size:16px}
-.hint{color:var(--muted);font-size:14px;font-weight:700;margin-bottom:14px}
-
-/* réponses */
-.opts{display:grid;gap:11px;margin-top:26px}
-.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:14px 16px 14px 18px;border-radius:20px;background:var(--surface);border:2px solid transparent;box-shadow:var(--sh-1);text-align:left;font-weight:700;font-size:16px;line-height:1.3;transition:transform .5s var(--spring),border-color .2s,background .2s}
-.opt span{flex:1}
-.opt i{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #CFDDD7;display:grid;place-items:center;transition:all .3s var(--spring)}
-.opt i svg{opacity:0;transform:scale(.4);transition:all .3s var(--spring)}
-.opt:active{transform:scale(.97,1.02);transition:transform .12s ease}
-.opt.on{border-color:var(--gren);background:var(--gren-pale)}
-.opt.on i{background:var(--gren);border-color:var(--gren)}
-.opt.on i svg{opacity:1;transform:scale(1)}
-.opts.lock .opt{pointer-events:none}
-
-.backb{align-self:flex-start;margin-top:22px;padding:10px 4px;font-size:14px;font-weight:800;color:var(--ink-2);display:inline-flex;align-items:center;gap:6px}
-.backb[hidden]{display:none}
-
-/* boutons */
-.btn{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;padding:17px 22px;border-radius:20px;font-weight:800;font-size:17px;color:#fff;background:var(--jelly);box-shadow:var(--sh-gren),inset 0 -4px 10px rgba(120,0,30,.25),inset 0 2px 0 rgba(255,255,255,.35);overflow:hidden;transition:transform .5s var(--spring),filter .2s}
-.btn:after{content:"";position:absolute;left:10%;right:10%;top:3px;height:40%;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0));pointer-events:none}
-.btn:active{transform:scale(.96,1.03);transition:transform .12s}
-.btn.ghost{background:rgba(255,255,255,.7);color:var(--ink);box-shadow:none;border:1.5px solid var(--line);font-size:16px}
-.btn.ghost:after{display:none}
-.cta{display:grid;gap:11px;margin-top:28px}
-.fine{font-size:13.5px;color:var(--muted);text-align:center;margin-top:14px}
-
-/* carte « ce que vous allez voir » */
-.card{background:var(--surface);border-radius:24px;box-shadow:var(--sh-1);padding:18px 18px 6px;margin-top:22px}
-.card ul{list-style:none}
-.card li{display:flex;gap:12px;align-items:flex-start;padding:0 0 13px;font-size:15.5px;line-height:1.45;color:var(--ink-2)}
-.card li svg{flex:none;margin-top:2px}
-
-/* vidéo */
-.vsl{margin-top:22px;border-radius:24px;overflow:hidden;background:#16121F;box-shadow:0 18px 48px rgba(22,18,31,.18)}
-.vsl:empty,.vsl .wait{display:grid;place-items:center;aspect-ratio:9/16;max-height:62dvh;width:100%;color:rgba(255,255,255,.78);font-weight:700;font-size:15px;text-align:center;padding:24px}
-
-/* merci */
-.merci{align-items:center;text-align:center;justify-content:center}
-.merci img{width:104px;height:104px;border-radius:28px;box-shadow:var(--sh-gren);margin-bottom:26px;transform-origin:50% 92%;animation:wobble 1.6s ease-in-out infinite}
-.merci .cta{width:100%}
-
-footer{margin-top:28px;font-size:12px;line-height:1.5;color:var(--muted);text-align:center}
-
-@media (hover:hover) and (pointer:fine){
-  .opt:hover{border-color:#F7C6D0}
-  .btn:hover{filter:brightness(1.06) saturate(1.05)}
-  .btn.ghost:hover{filter:none;border-color:#C9D8D1;background:#fff}
-  .backb:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
-}
-@media (min-width:560px){.shell{padding-top:44px}}
-@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-</style>
-<link rel="preconnect" href="https://gelatinerose-vsl.vercel.app">
-</head>
-<body>
-<div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
-
-<div class="shell">
-  <header>
-    <div class="brand"><img id="mark" src="icon-192.png" alt="" width="42" height="42"><b>Gélatine Rose</b></div>
-    <div class="prog" id="prog" hidden>
-      <div class="bars" aria-hidden="true"><i></i><i></i><i></i></div>
-      <span class="count" id="count"></span>
-    </div>
-  </header>
-
-  <main id="stage" aria-live="polite"></main>
-
-  <footer>Ce contenu est informatif et ne remplace pas un avis médical.<br>Ce site n'est affilié ni à Meta ni à Facebook.</footer>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(160deg,#fff5f7 0%,#ffe4ec 55%,#f3faf7 100%);color:#3d2430;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{max-width:620px;width:100%;background:rgba(255,255,255,.94);border:1px solid #f6c6d4;border-radius:24px;padding:32px 28px;box-shadow:0 18px 50px rgba(194,65,110,.16);text-align:center}
+.badge{display:inline-block;background:#ffe4ec;color:#b8325f;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:16px}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(24px,5vw,34px);line-height:1.28;margin:0 0 18px;color:#8e2447}
+p{font-size:16px;line-height:1.55;margin:0 0 14px;color:#5b3a46}
+.btns{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+a.btn{font-size:17px;font-weight:700;border-radius:999px;padding:16px 22px;text-decoration:none}
+.accept{background:linear-gradient(90deg,#e75480,#c2416e);color:#fff;box-shadow:0 10px 24px rgba(194,65,110,.35)}
+.decline{background:#fff;color:#8e2447;border:2px solid #f0b9ca}
+.small{font-size:13px;color:#8a6472;margin-top:16px}
+</style><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1082823524772850');fbq('track','PageView');</script></head><body><main class="card">
+<div class="badge">Gélatine Rose</div>
+<h1>Une recette à la gélatine, pour les femmes de plus de 45 ans</h1><p style="font-weight:700;color:#8e2447">Avant de regarder la vidéo</p>
+<p>La vidéo qui suit présente une recette à la gélatine et des informations générales sur le bien-être. Elle ne remplace pas un avis médical, un diagnostic, ni l'accompagnement d'un professionnel de santé.</p>
+<p>Si vous avez un problème de santé, êtes enceinte, allaitez ou prenez un traitement, demandez conseil à votre médecin avant tout changement d'alimentation.</p>
+<div class="btns">
+<a class="btn accept" id="accept" href="https://gelatinerose-vsl.vercel.app/">J'ai compris, regarder la vidéo</a>
+<a class="btn decline" href="https://www.youtube.com/">Je refuse</a>
 </div>
-
+<p class="small">En continuant, vous reconnaissez avoir lu cette information.</p>
+</main>
 <script>
-/* ============ CONTENU : modifiable sans toucher au reste ============ */
-const QUESTIONS = [
-  { q: "Comment vous sentez-vous dans votre corps en ce moment ?",
-    o: ["Plutôt bien, je veux garder cet équilibre", "Ça dépend des jours", "J'aimerais me sentir plus légère", "Je préfère ne pas le dire"] },
-  { q: "Avez-vous déjà essayé de changer vos habitudes ?",
-    o: ["Oui, plusieurs fois", "Oui, mais c'était difficile à tenir", "Pas vraiment, je ne sais pas par où commencer", "Non, c'est la première fois que j'y pense"] },
-  { q: "Qu'est-ce qui vous aiderait le plus aujourd'hui ?",
-    o: ["Une routine simple, sans me priver", "Mieux tenir entre les repas", "Des recettes rapides à préparer", "Un suivi doux, à mon rythme"] }
-];
-
-/* ============ PRÉSENTATION : page séparée, avec le pixel Meta ============ */
-const VSL_URL = "https://gelatinerose-vsl.vercel.app/";
-
-/* ============ LOGIQUE ============ */
-const $ = s => document.querySelector(s);
-const stage = $("#stage"), prog = $("#prog"), KEY = "gr_quiz";
-const CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>';
-const TICK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0FB283" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>';
-const BACK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>';
-
-let state = { step: 0, answers: [], done: false };
-try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.done) state = s; } catch (e) {}
-const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
-const track = (name, params) => { try { fbq('trackCustom', name, params || {}); } catch (e) {} }; /* étape seulement, jamais la réponse */
-
-function paint(html, cls, dir) {
-  stage.innerHTML = `<section class="view ${cls || ""} ${dir === "back" ? "back" : ""}">${html}</section>`;
-  const h = stage.querySelector("h1"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
-  window.scrollTo({ top: 0 });
-}
-function wobble() { const m = $("#mark"); m.classList.remove("wob"); void m.offsetWidth; m.classList.add("wob"); }
-function bars(n) {
-  prog.hidden = n < 0;
-  if (n < 0) return;
-  prog.querySelectorAll(".bars i").forEach((b, i) => b.classList.toggle("on", i <= n));
-  $("#count").textContent = `${n + 1} sur ${QUESTIONS.length}`;
-}
-
-function showQuestion(i, dir) {
-  state.step = i; bars(i);
-  const Q = QUESTIONS[i], picked = state.answers[i];
-  paint(`
-    ${i === 0 ? '<p class="hint">Trois questions, moins d\'une minute. Il n\'y a pas de mauvaise réponse.</p>' : ""}
-    <h1>${Q.q}</h1>
-    <div class="opts" role="group" aria-label="${Q.q}">
-      ${Q.o.map((t, k) => `<button class="opt ${picked === k ? "on" : ""}" aria-pressed="${picked === k}" data-k="${k}"><span>${t}</span><i>${CHECK}</i></button>`).join("")}
-    </div>
-    <button class="backb" id="back" ${i === 0 ? "hidden" : ""}>${BACK}Question précédente</button>`, "", dir);
-  stage.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => choose(i, +b.dataset.k, b)));
-  const bk = $("#back"); if (bk) bk.addEventListener("click", () => showQuestion(i - 1, "back"));
-}
-function choose(i, k, el) {
-  const box = el.parentNode; box.classList.add("lock");
-  box.querySelectorAll(".opt").forEach(b => { const on = b === el; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
-  state.answers[i] = k; wobble();
-  track("QuizStep", { step: i + 1 }); /* sans la réponse : aucune donnée de santé ne part vers les plateformes publicitaires */
-  setTimeout(() => {
-    if (i + 1 < QUESTIONS.length) return showQuestion(i + 1);
-    state.done = true; persist(); track("QuizDone"); showVideo(); /* direto para a apresentação, sem tela sim/não */
-  }, 420);
-}
-
-function showOffer(returning) {
-  bars(-1);
-  paint(`
-    <h1>${returning ? "Bon retour parmi nous." : "Merci pour vos réponses."}</h1>
-    <p class="lede">${returning ? "La présentation vous attend toujours, quand vous voulez." : "Nous avons préparé une courte présentation vidéo sur le rituel Gélatine Rose. Souhaitez-vous la regarder maintenant ?"}</p>
-    <div class="card"><ul>
-      <li>${TICK}<span>Comment se prépare la gelée, chez soi, en quelques minutes.</span></li>
-      <li>${TICK}<span>À quel moment de la journée la prendre.</span></li>
-      <li>${TICK}<span>Ce que contient l'application qui l'accompagne.</span></li>
-    </ul></div>
-    <div class="cta">
-      <button class="btn" id="yes">Oui, voir la présentation</button>
-      <button class="btn ghost" id="no">Non merci, pas maintenant</button>
-    </div>
-    <p class="fine">Vous pouvez arrêter la vidéo à tout moment.</p>`);
-  $("#yes").addEventListener("click", showVideo);
-  $("#no").addEventListener("click", showLastCall);
-}
-
-/* message d'impact pour celle qui refuse par peur de perdre son temps */
-function showLastCall() {
-  bars(-1); track("QuizHesitate");
-  paint(`
-    <h1>Avant de partir, lisez ceci.</h1>
-    <p class="lede">Vous avez peut-être peur de perdre encore votre temps. C'est normal quand on a déjà essayé, et que rien n'a tenu.</p>
-    <div class="card"><ul>
-      <li>${TICK}<span>Regarder ne vous engage à rien, et vous arrêtez quand vous voulez.</span></li>
-      <li>${TICK}<span>Fermer cette page, c'est retrouver demain exactement la même situation qu'aujourd'hui.</span></li>
-      <li>${TICK}<span>Le temps vraiment perdu, ce sont les mois qui passent sans rien changer.</span></li>
-    </ul></div>
-    <div class="cta">
-      <button class="btn" id="yes">D'accord, je regarde</button>
-      <button class="btn ghost" id="no">Non, je reviendrai plus tard</button>
-    </div>`);
-  $("#yes").addEventListener("click", showVideo);
-  $("#no").addEventListener("click", showThanks);
-}
-
-/* envoie vers la page de la présentation en gardant les paramètres de la publicité (utm, fbclid), jamais les réponses */
-function showVideo() {
-  location.href = VSL_URL + location.search;
-}
-
-function showThanks() {
-  bars(-1); track("QuizDecline");
-  paint(`
-    <img src="icon-192.png" alt="" width="104" height="104">
-    <h1>Merci, et à bientôt.</h1>
-    <p class="lede">Rien ne presse. Quand vous aurez envie de voir comment fonctionne le rituel, revenez sur cette page : la présentation vous y attendra.</p>
-    <div class="cta"><button class="btn ghost" id="again">Finalement, je veux la voir</button></div>`, "merci");
-  $("#again").addEventListener("click", showVideo);
-}
-
-/* une visiteuse qui a déjà répondu retrouve directement l'invitation */
-state.done ? showOffer(true) : showQuestion(0);
+(function(){var a=document.getElementById('accept');a.href='https://gelatinerose-vsl.vercel.app/'+window.location.search+window.location.hash;})();
 </script>
-</body>
-</html>
+</body></html>
