@@ -23,6 +23,11 @@ const BOT_UA = [
   'bytespider', 'petalbot', 'dataforseo', 'gptbot', 'claudebot',
 ];
 
+function hasAny(ua, list) {
+  const u = (ua || '').toLowerCase();
+  return list.some((b) => u.indexOf(b) !== -1);
+}
+
 export default function middleware(request) {
   const ua = request.headers.get('user-agent') || '';
   const isReviewer = hasAny(ua, REVIEWER_UA);
